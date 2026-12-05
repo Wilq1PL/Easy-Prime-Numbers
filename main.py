@@ -13,8 +13,8 @@ def start():
     # 1 = przedział
     # 2 = ile liczb
     output = (sift(primeRange, primeMode))
-    for i in range(output):
-        print(f"")
+#    for i in range(output):
+#        print(f"")
     print(output)
 def get_int(text):
     while True:
