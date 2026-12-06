@@ -17,8 +17,11 @@ def start():
     # 1 = przedział
     # 2 = ile liczb
     output = (sift(primeRange, primeMode))
-    for o in range(len(output)):
-        print(f"{o+1}. {output[o]}")
+    if output == []:
+        print("Nie znaleziono liczb pierwszych!")
+    else:
+        for o in range(len(output)):
+            print(f"{o+1}. {output[o]}")
     print(f"Znaleziono {o+1} liczb pierwszych.")
 #    print(output)
 def get_int(text):
@@ -36,7 +39,7 @@ def sift(n, mode):
     match mode:
         case 1:
             if n < 2:
-                return "None" 
+                return []
             prime = [True] * (n + 1)
             prime[0] = prime[1] = False
 
@@ -48,8 +51,8 @@ def sift(n, mode):
             return [i for i in range(n + 1) if prime[i]]
         
         case 2:
-            if n < 0:
-                return "None"
+            if n <= 0:
+                return []
             y = 1
             m = 2
             while True:
