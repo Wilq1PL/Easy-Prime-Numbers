@@ -1,3 +1,8 @@
+# To do:
+# Przedział nie od 0
+# ładniejsze wypisywanie liczb
+
+
 def start():
     primeMode = get_int("\nWybierz tryb:\n")
     match primeMode:
@@ -13,9 +18,10 @@ def start():
     # 1 = przedział
     # 2 = ile liczb
     output = (sift(primeRange, primeMode))
-#    for i in range(output):
-#        print(f"")
-    print(output)
+    for o in range(len(output)):
+        print(f"{o+1}. {output[o]}")
+    print(f"Znaleziono {o+1} liczb pierwszych.")
+#    print(output)
 def get_int(text):
     while True:
         try:
