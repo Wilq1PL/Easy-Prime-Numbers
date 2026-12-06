@@ -68,7 +68,7 @@ def handle_modes(n, mode):
                     del primeNums[n:primeNumsCount]
                     break
                 elif primeNumsCount < n:
-                    m *= m
+                    m *= 2
             return primeNums
 
 def sift(n):
