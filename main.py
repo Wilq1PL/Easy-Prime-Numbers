@@ -11,7 +11,8 @@ def start():
     primeMode = Mode(get_int("\nWybierz tryb:\n"))
     match primeMode:
         case Mode.RANGE:
-            primeRange = get_int("\nPodaj do której liczby wypisać liczby pierwsze (włączie):\n")
+#            primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
+            primeRange = get_int("\nPodaj górną garnicę przedziału(włączie):\n")
 
         case Mode.QUANTITY:
             primeRange = get_int("\nPodaj ile liczb pierwszych wypisać:\n")
@@ -27,7 +28,13 @@ def start():
     else:
         for o in range(len(output)):
             print(f"{o+1}. {output[o]}")
-        print(f"Znaleziono {o+1} liczb pierwszych.")
+        if o+1 == 1:
+            print(f"Znaleziono {o+1} liczbę pierwszą.")
+        elif o+1 <=2 and o+1 >= 4:
+            print(f"Znaleziono {o+1} liczby pierwsze.")
+        else:
+            print(f"Znaleziono {o+1} liczb pierwszych.")
+        
 
 
 def get_int(text):
