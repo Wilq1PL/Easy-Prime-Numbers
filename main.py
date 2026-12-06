@@ -1,6 +1,5 @@
 # To do:
 # Przedział nie od 0
-# ładniejsze wypisywanie liczb
 
 
 def start():
