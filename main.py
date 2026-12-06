@@ -1,14 +1,19 @@
 # To do:
 # Przedział nie od 0
+from  enum import Enum
+
+class Mode(Enum):
+    RANGE = 1
+    QUANTITY = 2
 
 
 def start():
-    primeMode = get_int("\nWybierz tryb:\n")
+    primeMode = Mode(get_int("\nWybierz tryb:\n"))
     match primeMode:
-        case 1:
-            primeRange = get_int("\nPodaj do której liczby wypisać liczby pierwsze:\n")
+        case Mode.RANGE:
+            primeRange = get_int("\nPodaj do której liczby wypisać liczby pierwsze (włączie):\n")
 
-        case 2:
+        case Mode.QUANTITY:
             primeRange = get_int("\nPodaj ile liczb pierwszych wypisać:\n")
 
         case _:
@@ -16,13 +21,14 @@ def start():
             start()
     # 1 = przedział
     # 2 = ile liczb
-    output = sift(primeRange, primeMode)
+    output = handle_modes(primeRange, primeMode)
     if output == []:
         print("Nie znaleziono liczb pierwszych!")
     else:
         for o in range(len(output)):
             print(f"{o+1}. {output[o]}")
         print(f"Znaleziono {o+1} liczb pierwszych.")
+
 
 def get_int(text):
     while True:
@@ -35,39 +41,38 @@ def get_int(text):
     return convNum
 
 
-def sift(n, mode):
+def handle_modes(n, mode):
     match mode:
-        case 1:
+        case Mode.RANGE:
             if n < 2:
                 return []
-            prime = [True] * (n + 1)
-            prime[0] = prime[1] = False
-
-            for i in range(2, int(n ** 0.5) + 1):   
-                if prime[i]:
-                    for j in range(i * i, n + 1, i):
-                        prime[j] = False
-
-            return [i for i in range(n + 1) if prime[i]]
+            return sift(n)
         
-        case 2:
+        case Mode.QUANTITY:
             if n <= 0:
                 return []
             m = 2
             while True:
-                prime = [True] * (m + 1)
-                prime[0] = prime[1] = False
-
-                for i in range(2, int(m ** 0.5) + 1):
-                    if prime[i]:
-                        for j in range(i * i, m + 1, i):
-                            prime[j] = False
-                
-                primeNums = [i for i in range(m + 1) if prime[i]]
-                if len(primeNums) == n:
+                primeNums = sift(m)
+                primeNumsCount = len(primeNums)
+                if primeNumsCount == n:
                     break
-                else:
-                    m += 1
+                elif primeNumsCount > n:
+                    del primeNums[n:primeNumsCount]
+                    break
+                elif primeNumsCount < n:
+                    m += 400
             return primeNums
+
+def sift(n):
+    prime = [True] * (n + 1)
+    prime[0] = prime[1] = False
+
+    for i in range(2, int(n ** 0.5) + 1):   
+        if prime[i]:
+            for j in range(i * i, n + 1, i):
+                prime[j] = False
+
+    return [i for i in range(n + 1) if prime[i]]
 
 start()
