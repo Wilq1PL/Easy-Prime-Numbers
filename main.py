@@ -58,7 +58,7 @@ def handle_modes(n, mode):
         case Mode.QUANTITY:
             if n <= 0:
                 return []
-            m = 2
+            m = 11 * n
             while True:
                 primeNums = sift(m)
                 primeNumsCount = len(primeNums)
@@ -68,7 +68,7 @@ def handle_modes(n, mode):
                     del primeNums[n:primeNumsCount]
                     break
                 elif primeNumsCount < n:
-                    m += 400
+                    m *= m
             return primeNums
 
 def sift(n):
