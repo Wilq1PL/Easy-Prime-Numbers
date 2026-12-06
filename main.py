@@ -16,7 +16,7 @@ def start():
             start()
     # 1 = przedział
     # 2 = ile liczb
-    output = (sift(primeRange, primeMode))
+    output = sift(primeRange, primeMode)
     if output == []:
         print("Nie znaleziono liczb pierwszych!")
     else:
