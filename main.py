@@ -22,8 +22,8 @@ def start():
     else:
         for o in range(len(output)):
             print(f"{o+1}. {output[o]}")
-    print(f"Znaleziono {o+1} liczb pierwszych.")
-#    print(output)
+        print(f"Znaleziono {o+1} liczb pierwszych.")
+
 def get_int(text):
     while True:
         try:
@@ -53,7 +53,6 @@ def sift(n, mode):
         case 2:
             if n <= 0:
                 return []
-            y = 1
             m = 2
             while True:
                 prime = [True] * (m + 1)
@@ -68,11 +67,7 @@ def sift(n, mode):
                 if len(primeNums) == n:
                     break
                 else:
-                    m +=1
+                    m += 1
             return primeNums
-        
-        case _:
-            print("Nieprawidłowy tryb!")
-            start
 
 start()
