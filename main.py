@@ -8,32 +8,30 @@ class Mode(Enum):
 
 
 def start():
-    primeMode = Mode(get_int("\nWybierz tryb:\n"))
+    primeMode = Mode(get_int("\Choose mode:\n"))
     match primeMode:
         case Mode.RANGE:
 #            primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
-            primeRange = get_int("\nPodaj górną garnicę przedziału(włączie):\n")
+            primeRange = get_int("\nEnter the upper limit of the range (included):\n")
 
         case Mode.QUANTITY:
-            primeRange = get_int("\nPodaj ile liczb pierwszych wypisać:\n")
+            primeRange = get_int("\nEnter how many prime numbers to print out:\n")
 
         case _:
-            print("\nNieprawidłowy tryb!\n")
+            print("\nIncorrect mode!\n")
             start()
     # 1 = przedział
     # 2 = ile liczb
     output = handle_modes(primeRange, primeMode)
     if output == []:
-        print("Nie znaleziono liczb pierwszych!")
+        print("No prime numbers found!")
     else:
         for o in range(len(output)):
             print(f"{o+1}. {output[o]}")
         if o+1 == 1:
-            print(f"Znaleziono {o+1} liczbę pierwszą.")
-        elif o+1 <=2 and o+1 >= 4:
-            print(f"Znaleziono {o+1} liczby pierwsze.")
+            print(f"Found {o+1} prime number.")
         else:
-            print(f"Znaleziono {o+1} liczb pierwszych.")
+            print(f"Found {o+1} prime numbers.")
         
 
 
@@ -43,7 +41,7 @@ def get_int(text):
             convNum = int(input(text))
             break
         except:
-            print("Nieprawidłowa liczba!")
+            print("Invalid number!")
             
     return convNum
 
