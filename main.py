@@ -20,8 +20,6 @@ def start():
         case _:
             print("\nNieprawidłowy tryb!\n")
             start()
-    # 1 = przedział
-    # 2 = ile liczb
     output = handle_modes(primeRange, primeMode)
     if output == []:
         print("Nie znaleziono liczb pierwszych!")
