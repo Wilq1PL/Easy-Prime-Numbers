@@ -8,7 +8,7 @@ class Mode(Enum):
 
 
 def start():
-    primeMode = Mode(get_int("\nWybierz tryb:\n"))
+    primeMode = convert_to_enum("\nWybierz tryb:\n")
     match primeMode:
         case Mode.RANGE:
 #            primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
@@ -33,6 +33,15 @@ def start():
         else:
             print(f"Znaleziono {o+1} liczb pierwszych.")
         
+def convert_to_enum(text):
+    while True:
+        try:
+            convEnum = Mode(get_int(text))
+            break
+        except:
+            print("\nNieprawidłowy tryb!\n")
+
+        return convEnum
 
 
 def get_int(text):
