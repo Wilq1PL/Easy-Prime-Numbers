@@ -1,5 +1,3 @@
-# To do:
-# Przedział nie od 0
 from  enum import Enum
 
 
@@ -16,6 +14,7 @@ def start():
     print("\nWybierz tryb:")
     for j in range(len(modes)):
         print(f"{j+1}. {modes.get(j+1)}")
+
     primeMode = convert_to_enum("\nTryb:\n")
     match primeMode:
         case Mode.RANGE:
@@ -29,16 +28,21 @@ def start():
         case _:
             print("\nNieprawidłowy tryb!\n")
             start()
+
     output = handle_modes(primeRange, primeMode, primeFloor)
     if output == []:
         print("Nie znaleziono liczb pierwszych!")
+
     else:
         for i in range(len(output)):
             print(f"{i+1}. {output[i]}")
+
         if i+1 == 1:
             print(f"Znaleziono {i+1} liczbę pierwszą.")
+
         elif i+1 <=2 and i+1 >= 4:
             print(f"Znaleziono {i+1} liczby pierwsze.")
+
         else:
             print(f"Znaleziono {i+1} liczb pierwszych.")
         
@@ -47,6 +51,7 @@ def convert_to_enum(text):
         try:
             convEnum = Mode(get_int(text))
             break
+
         except:
             print("\nNieprawidłowy tryb!\n")
 
@@ -58,6 +63,7 @@ def get_int(text):
         try:
             convNum = int(input(text))
             break
+
         except:
             print("Nieprawidłowa liczba!")
             
@@ -69,12 +75,15 @@ def handle_modes(n, mode, floor):
         case Mode.RANGE:
             if n < 2:
                 return []
+            
             primeNums = sift(n)
             while True:
                 if primeNums[0] < floor:
                     del primeNums[0]
+
                 else:
                     break
+
             return primeNums
         
         case Mode.QUANTITY:
@@ -86,11 +95,14 @@ def handle_modes(n, mode, floor):
                 primeNumsCount = len(primeNums)
                 if primeNumsCount == n:
                     break
+
                 elif primeNumsCount > n:
                     del primeNums[n:primeNumsCount]
                     break
+
                 elif primeNumsCount < n:
                     m *= 2
+                    
             return primeNums
 
 def sift(n):
