@@ -11,27 +11,28 @@ def start():
     primeMode = convert_to_enum("\nWybierz tryb:\n")
     match primeMode:
         case Mode.RANGE:
-#            primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
-            primeRange = get_int("\nPodaj górną garnicę przedziału(włączie):\n")
+            #primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
+            primeRange = get_int("\nPodaj górną granicę przedziału(włączie):\n")
 
         case Mode.QUANTITY:
+            #primeFloor = 0
             primeRange = get_int("\nPodaj ile liczb pierwszych wypisać:\n")
 
         case _:
             print("\nNieprawidłowy tryb!\n")
             start()
-    output = handle_modes(primeRange, primeMode)
+    output = handle_modes(primeRange, primeMode, )#primeFloor)
     if output == []:
         print("Nie znaleziono liczb pierwszych!")
     else:
-        for o in range(len(output)):
-            print(f"{o+1}. {output[o]}")
-        if o+1 == 1:
-            print(f"Znaleziono {o+1} liczbę pierwszą.")
-        elif o+1 <=2 and o+1 >= 4:
-            print(f"Znaleziono {o+1} liczby pierwsze.")
+        for i in range(len(output)):
+            print(f"{i+1}. {output[i]}")
+        if i+1 == 1:
+            print(f"Znaleziono {i+1} liczbę pierwszą.")
+        elif i+1 <=2 and i+1 >= 4:
+            print(f"Znaleziono {i+1} liczby pierwsze.")
         else:
-            print(f"Znaleziono {o+1} liczb pierwszych.")
+            print(f"Znaleziono {i+1} liczb pierwszych.")
         
 def convert_to_enum(text):
     while True:
@@ -55,12 +56,15 @@ def get_int(text):
     return convNum
 
 
-def handle_modes(n, mode):
+def handle_modes(n, mode,):# floor):
     match mode:
         case Mode.RANGE:
             if n < 2:
                 return []
-            return sift(n)
+            primeNums = sift(n)
+            #if n > 0:
+                #for i in range(n):  
+            return primeNums
         
         case Mode.QUANTITY:
             if n <= 0:
