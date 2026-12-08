@@ -2,13 +2,21 @@
 # Przedział nie od 0
 from  enum import Enum
 
+
 class Mode(Enum):
     RANGE = 1
     QUANTITY = 2
 
+modes = {
+    Mode.RANGE.value: "Przedział",
+    Mode.QUANTITY.value: "Ilość"
+}
 
 def start():
-    primeMode = convert_to_enum("\nWybierz tryb:\n")
+    print("\nWybierz tryb:")
+    for j in range(len(modes)):
+        print(f"{j+1}. {modes.get(j+1)}")
+    primeMode = convert_to_enum("\nTryb:\n")
     match primeMode:
         case Mode.RANGE:
             primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
