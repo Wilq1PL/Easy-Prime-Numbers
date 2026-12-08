@@ -25,9 +25,6 @@ def start():
             primeFloor = 0
             primeRange = get_int("\nPodaj ile liczb pierwszych wypisać:\n")
 
-        case _:
-            print("\nNieprawidłowy tryb!\n")
-            start()
 
     output = handle_modes(primeRange, primeMode, primeFloor)
     if output == []:
