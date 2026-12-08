@@ -41,7 +41,7 @@ def convert_to_enum(text):
         except:
             print("\nNieprawidłowy tryb!\n")
 
-        return convEnum
+    return convEnum
 
 
 def get_int(text):
