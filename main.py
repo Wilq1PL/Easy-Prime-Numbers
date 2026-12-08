@@ -11,17 +11,17 @@ def start():
     primeMode = convert_to_enum("\nWybierz tryb:\n")
     match primeMode:
         case Mode.RANGE:
-            #primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
+            primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
             primeRange = get_int("\nPodaj górną granicę przedziału(włączie):\n")
 
         case Mode.QUANTITY:
-            #primeFloor = 0
+            primeFloor = 0
             primeRange = get_int("\nPodaj ile liczb pierwszych wypisać:\n")
 
         case _:
             print("\nNieprawidłowy tryb!\n")
             start()
-    output = handle_modes(primeRange, primeMode, )#primeFloor)
+    output = handle_modes(primeRange, primeMode, primeFloor)
     if output == []:
         print("Nie znaleziono liczb pierwszych!")
     else:
@@ -56,14 +56,17 @@ def get_int(text):
     return convNum
 
 
-def handle_modes(n, mode,):# floor):
+def handle_modes(n, mode, floor):
     match mode:
         case Mode.RANGE:
             if n < 2:
                 return []
             primeNums = sift(n)
-            #if n > 0:
-                #for i in range(n):  
+            while True:
+                if primeNums[0] < floor:
+                    del primeNums[0]
+                else:
+                    break
             return primeNums
         
         case Mode.QUANTITY:
