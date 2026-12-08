@@ -1,38 +1,54 @@
-# To do:
-# Przedział nie od 0
 from  enum import Enum
+
 
 class Mode(Enum):
     RANGE = 1
     QUANTITY = 2
 
+modes = {
+    Mode.RANGE.value: "Range",
+    Mode.QUANTITY.value: "Quantity"
+}
 
 def start():
-    primeMode = Mode(get_int("\Choose mode:\n"))
+    print("\nSelect a mode:")
+    for j in range(len(modes)):
+        print(f"{j+1}. {modes.get(j+1)}")
+
+    primeMode = convert_to_enum("\Mode:\n")
     match primeMode:
         case Mode.RANGE:
-#            primeFloor = get_int("\nPodaj dolną granice przedziału:\n")
-            primeRange = get_int("\nEnter the upper limit of the range (included):\n")
+            primeFloor = get_int("\Enter the lower limit:\n")
+            primeRange = get_int("\nEnter the upper limit:\n")
 
         case Mode.QUANTITY:
-            primeRange = get_int("\nEnter how many prime numbers to print out:\n")
+            primeFloor = 0
+            primeRange = get_int("\nEnter how many numbers to print:\n")
 
-        case _:
-            print("\nIncorrect mode!\n")
-            start()
-    # 1 = przedział
-    # 2 = ile liczb
-    output = handle_modes(primeRange, primeMode)
+    output = handle_modes(primeRange, primeMode, primeFloor)
     if output == []:
         print("No prime numbers found!")
+
     else:
-        for o in range(len(output)):
-            print(f"{o+1}. {output[o]}")
-        if o+1 == 1:
-            print(f"Found {o+1} prime number.")
+        for i in range(len(output)):
+            print(f"{i+1}. {output[i]}")
+
+        if i+1 == 1:
+            print(f"Found {i+1} prime number.")
+
         else:
-            print(f"Found {o+1} prime numbers.")
+            print(f"Found {i+1} prime numbers.")
         
+def convert_to_enum(text):
+    while True:
+        try:
+            convEnum = Mode(get_int(text))
+            break
+
+        except:
+            print("\nInvalid mode!\n")
+
+    return convEnum
 
 
 def get_int(text):
@@ -40,18 +56,28 @@ def get_int(text):
         try:
             convNum = int(input(text))
             break
+
         except:
             print("Invalid number!")
             
     return convNum
 
 
-def handle_modes(n, mode):
+def handle_modes(n, mode, floor):
     match mode:
         case Mode.RANGE:
             if n < 2:
                 return []
-            return sift(n)
+            
+            primeNums = sift(n)
+            while True:
+                if primeNums[0] < floor:
+                    del primeNums[0]
+
+                else:
+                    break
+
+            return primeNums
         
         case Mode.QUANTITY:
             if n <= 0:
@@ -62,11 +88,14 @@ def handle_modes(n, mode):
                 primeNumsCount = len(primeNums)
                 if primeNumsCount == n:
                     break
+
                 elif primeNumsCount > n:
                     del primeNums[n:primeNumsCount]
                     break
+
                 elif primeNumsCount < n:
                     m *= 2
+
             return primeNums
 
 def sift(n):
