@@ -86,7 +86,7 @@ def handle_modes(n, mode, floor):
         case Mode.QUANTITY:
             if n <= 0:
                 return []
-            m = 11 * n
+            m = 20 * n
             while True:
                 primeNums = sift(m)
                 primeNumsCount = len(primeNums)
