@@ -37,7 +37,7 @@ def start():
         if i+1 == 1:
             print(f"Znaleziono {i+1} liczbę pierwszą.")
 
-        elif i+1 <=2 and i+1 >= 4:
+        elif i+1 >=2 and i+1 <= 4:
             print(f"Znaleziono {i+1} liczby pierwsze.")
 
         else:
